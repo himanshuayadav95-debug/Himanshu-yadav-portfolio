@@ -274,7 +274,9 @@
   </style>
 </head>
 <body>
-
+<audio id="bgMusic" loop playsinline preload="auto">
+    <source src="bb.mp3.mp3" type="audio/mpeg" />
+  </audio>
   <div class="scene">
     <div class="book">
       <!-- Page 1 -->
@@ -361,7 +363,19 @@
       prevBtn.disabled = currentPage === 0;
       nextBtn.disabled = currentPage === pages.length - 1;
     }
+  const bgMusic = document.getElementById('bgMusic');
+    let musicStarted = false;
 
+    function playNow() {
+      if (musicStarted && !bgMusic.paused) return;
+      bgMusic.play().then(() => {
+        musicStarted = true;
+      }).catch(() => {});
+    }
+
+    bgMusic.addEventListener('error', () => {
+      console.error('Audio load error code:', bgMusic.error && bgMusic.error.code);
+    });
     nextBtn.addEventListener('click', () => {
       if (currentPage < pages.length - 1) {
         pages[currentPage].classList.add('flipped');
