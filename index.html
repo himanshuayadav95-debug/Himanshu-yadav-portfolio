@@ -348,7 +348,21 @@
       s.style.animationDelay = Math.random() * 3 + 's';
       document.body.appendChild(s);
     }
+     const bgMusic = document.getElementById('bgMusic');
+    let musicStarted = false;
 
+    function playNow() {
+      if (musicStarted && !bgMusic.paused) return;
+      bgMusic.play().then(() => {
+        musicStarted = true;
+      }).catch(() => {});
+    }
+
+    bgMusic.addEventListener('error', () => {
+      console.error('Audio load error code:', bgMusic.error && bgMusic.error.code);
+    });
+
+    document.addEventListener('pointerdown', playNow, { once: true });
     const pages = [
       document.getElementById('page1'),
       document.getElementById('page2'),
@@ -363,19 +377,6 @@
       prevBtn.disabled = currentPage === 0;
       nextBtn.disabled = currentPage === pages.length - 1;
     }
-  const bgMusic = document.getElementById('bgMusic');
-    let musicStarted = false;
-
-    function playNow() {
-      if (musicStarted && !bgMusic.paused) return;
-      bgMusic.play().then(() => {
-        musicStarted = true;
-      }).catch(() => {});
-    }
-
-    bgMusic.addEventListener('error', () => {
-      console.error('Audio load error code:', bgMusic.error && bgMusic.error.code);
-    });
     nextBtn.addEventListener('click', () => {
       if (currentPage < pages.length - 1) {
         pages[currentPage].classList.add('flipped');
